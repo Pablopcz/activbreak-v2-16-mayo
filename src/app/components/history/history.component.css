@@ -1,0 +1,13 @@
+.history-card ul {
+  list-style: none; /* Quita los puntos negros */
+  padding: 0;
+}
+
+.history-card li {
+  background: white;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 5px solid #28a745; /* Una línea verde a la izquierda */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}

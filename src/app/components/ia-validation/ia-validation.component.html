@@ -1,0 +1,19 @@
+<div class="ia-container">
+  <h2>Validación de Pausa Activa (IA)</h2>
+
+  <p class="desc">
+    La cámara se usa únicamente para validación local.
+    No se graba ni se almacena ningún vídeo.
+  </p>
+
+  <!-- Video REAL (OCULTO por privacidad) -->
+  <video #videoElement autoplay playsinline muted style="display:none"></video>
+
+  <!-- Canvas donde luego irá el avatar -->
+  <canvas #canvasElement class="avatar-canvas"></canvas>
+
+  <div class="buttons">
+    <button (click)="encenderCamara()">Activar cámara</button>
+    <button (click)="detenerCamara()">Detener cámara</button>
+  </div>
+</div>

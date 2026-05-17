@@ -1,0 +1,27 @@
+/* Esto asegura que el fondo de toda la página sea gris claro */
+:host {
+  display: block;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+}
+
+/* Configuración de la cuadrícula de 2 columnas */
+.contenedor-principal {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Crea dos columnas iguales */
+  gap: 20px;                      /* Espacio entre los componentes */
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;                 /* Centra el contenido */
+}
+
+/* Estilo para que cada componente se vea como una tarjeta blanca */
+app-catalog, app-timer, app-history, app-profile {
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #d1d1d1;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}

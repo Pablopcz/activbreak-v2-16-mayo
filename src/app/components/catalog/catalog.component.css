@@ -1,0 +1,37 @@
+/* Contenedor de la cuadrícula */
+.grid-rutinas {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  padding: 20px;
+}
+
+/* Tarjeta individual */
+.card-rutina {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  width: 160px;
+  text-align: center;
+  overflow: hidden; /* Importante para que la imagen no se salga de las esquinas redondeadas */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Estilo de la imagen de Internet */
+.rutina-img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover; /* Hace que la imagen llene el espacio sin estirarse feo */
+  border-bottom: 1px solid #eee;
+}
+
+.btn-select {
+  background-color: #337ab7;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 10px;
+  width: 80%;
+}

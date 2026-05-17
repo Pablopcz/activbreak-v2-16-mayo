@@ -1,0 +1,58 @@
+<div class="container-fluid bg-light min-vh-100 p-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+      
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <button routerLink="/catalog" class="btn btn-outline-secondary btn-sm rounded-pill mb-2">
+            ← Volver al Catálogo
+          </button>
+          <h2 class="fw-bold mb-0">Historial Completo de Pausas</h2>
+          <p class="text-muted small">Reporte generado para Pablo Cesar Zuñiga</p>
+        </div>
+        
+        <div class="d-flex gap-2 align-items-center">
+          <button (click)="storage.exportarAExcel()" class="btn btn-success rounded-pill px-4 shadow-sm fw-bold">
+            Descargar Excel (.xlsx) 📥
+          </button>
+          
+          <div class="bg-primary text-white p-3 rounded-4 shadow-sm text-center">
+            <h4 class="mb-0 fw-bold">{{ storage.historial().length }}</h4>
+            <small>Pausas</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 overflow-hidden" style="border-radius: 15px;">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 text-center">
+            <thead class="bg-dark text-white">
+              <tr>
+                <th>Estado</th>
+                <th class="text-start ps-4">Rutina Realizada</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of storage.historial(); track $index) {
+                <tr>
+                  <td><span class="text-success fs-5">✅</span></td>
+                  <td class="text-start ps-4 fw-bold text-secondary">{{ item.nombre }}</td>
+                  <td>{{ item.fecha | date:'dd / MM / yyyy' }}</td>
+                  <td class="text-primary fw-bold text-uppercase">{{ item.fecha | date:'hh:mm:ss a' }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="py-5 text-muted">
+                    No se encontraron registros en la base de datos.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+/* Tarjeta principal - Se adapta solita */
+.perfil-card {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  gap: 20px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Foto del usuario */
+.foto-mini {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 3px solid #007bff;
+  object-fit: cover;
+}
+
+/* Textos */
+.datos-zona h3 {
+  margin: 0;
+  font-size: 1.2rem; /* Un poquito más grande nada más */
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.datos-zona p {
+  margin: 2px 0;
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+
+/* Botones de acción */
+.acciones-perfil {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid #dcdde1;
+  background: #f5f6fa;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-sm:hover {
+  background: #dcdde1;
+}
+
+.btn-salir {
+  color: #c0392b;
+  background: #fadbd8;
+  border-color: #f5b7b1;
+}
+
+/* --- ESTO ES PARA EL CELULAR --- */
+@media (max-width: 600px) {
+  .perfil-card {
+    flex-direction: column; /* Pone la foto arriba y el texto abajo en el celu */
+    text-align: center;
+  }
+  
+  .acciones-perfil {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,134 @@
+<div class="container-fluid bg-light min-vh-100 p-2">
+  <div class="row g-2 justify-content-center">
+    
+    <div class="col-lg-7 col-xl-6">
+      
+      <div class="card shadow-sm border-0 mb-3" style="border-radius: 12px;">
+        <div class="card-body p-2">
+          <h5 class="text-center fw-bold mb-4">Catálogo de Rutinas</h5>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 justify-content-center">
+            <div class="col d-flex justify-content-center" *ngFor="let rutina of rutinas">
+              <div class="card h-100 border-0 shadow-sm overflow-hidden" style="border-radius: 15px; max-width: 260px;">
+                <img [src]="rutina.imagen" class="card-img-top" style="height: 130px; object-fit: cover;" alt="Rutina">
+                <div class="card-body text-center p-3 d-flex flex-column">
+                  <h6 class="fw-bold mb-1" style="font-size: 0.85rem; min-height: 2.2rem;">{{ rutina.nombre }}</h6>
+                  <p class="text-muted small mb-3">
+                    Duración: {{ rutina.segundos >= 60 ? (rutina.segundos / 60) + ' min' : rutina.segundos + ' seg' }}
+                  </p>
+                  <button (click)="seleccionar(rutina.nombre, rutina.segundos)"
+                          class="btn btn-primary btn-sm w-100 fw-bold rounded-pill shadow-sm mt-auto py-2">
+                    Seleccionar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 p-3 mb-3" style="border-radius: 12px;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0">Actividad Reciente</h6>
+          <button (click)="verHistorialCompleto()" class="btn btn-link btn-sm text-decoration-none fw-bold p-0">
+            Ver todo el registro ➔
+          </button>
+        </div>
+        <app-history></app-history> 
+      </div>
+
+      <div class="card shadow-sm border-0 p-3 mb-3" style="border-radius: 12px;">
+        <div class="row align-items-center">
+          <div class="col-auto">
+            <div class="position-relative d-flex justify-content-center align-items-center" style="width: 85px; height: 85px;">
+              <svg viewBox="0 0 36 36" style="width: 100%; height: 100%;">
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#eee" stroke-width="3" />
+                <path [style.stroke-dasharray]="storage.porcentajeMensual() + ', 100'" 
+                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" 
+                      fill="none" stroke="#007bff" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <span class="position-absolute fw-bold" style="font-size: 0.9rem;">{{ storage.porcentajeMensual() }}%</span>
+            </div>
+          </div>
+          <div class="col">
+            <h6 class="fw-bold mb-0">Cumplimiento Mensual</h6>
+            <small class="text-muted">Meta: 70% para el Colegio El Prado</small>
+          </div>
+          <div class="col-auto" *ngIf="storage.porcentajeMensual() < 70">
+            <button (click)="irACumplimiento()" class="btn btn-primary d-flex align-items-center gap-2 px-3 py-2 shadow-sm" style="border-radius: 10px; font-size: 0.8rem; font-weight: 600;">
+              VALIDA TUS RUTINAS PENDIENTES
+              <div class="bg-white rounded p-1 position-relative d-flex align-items-center justify-content-center shadow-sm">
+                <span style="font-size: 0.9rem;">🔔</span>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger" style="font-size: 0.55rem; padding: 0.2rem 0.35rem;">
+                  {{ rutinas.length }}
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-xl-3">
+      
+      <div class="card shadow-sm border-0 p-2 text-center mb-2" style="border-radius: 12px;">
+        <div class="mx-auto bg-primary rounded-circle d-flex justify-content-center align-items-center text-white fw-bold mb-1 shadow-sm" 
+             style="width: 40px; height: 40px; font-size: 0.8rem; border: 2px solid #fff;">
+          PZ
+        </div>
+        <h6 class="mb-0 fw-bold" style="font-size: 0.75rem;">Pablo Cesar Zuñiga</h6>
+        <p class="text-muted mb-1" style="font-size: 0.6rem;">Docente / Administrador</p>
+        <button (click)="onLogout()" class="btn btn-danger btn-sm py-0 rounded-pill shadow-sm" style="font-size: 0.6rem; height: 22px;">
+          Salir
+        </button>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-2" style="border-radius: 12px;">
+        <div class="card-body p-2 text-center">
+          <h4 class="fw-bold text-primary mb-1" style="font-size: 1.8rem;">{{ storage.obtenerReloj() }}</h4>
+          
+          <div class="progress mx-3 mb-2" style="height: 6px; background-color: #eee; border-radius: 10px;">
+            <div class="progress-bar bg-warning" 
+                 role="progressbar" 
+                 [style.width.%]="storage.obtenerPorcentajeRestante()" 
+                 style="transition: width 1s linear;">
+            </div>
+          </div>
+
+          <small class="text-muted" style="font-size: 0.6rem;">
+            {{ camaraActiva ? 'Pausa en progreso...' : (storage.tiempoActual() > 0 ? '¡Listo para empezar!' : 'Tiempo de Rutina') }}
+          </small>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0" style="border-radius: 12px; overflow: hidden; background: #000;">
+        
+        <div *ngIf="camaraActiva" class="position-relative" style="height: 450px;">
+          <video #videoElement [hidden]="true" autoplay playsinline muted></video>
+          <canvas #canvasElement class="w-100 h-100" style="object-fit: cover;"></canvas>
+          <div class="position-absolute top-0 start-0 w-100 p-2 text-white text-center" 
+               style="font-size: 0.7rem; background: rgba(0,0,0,0.6); z-index: 10;">
+              <strong>IA ACTIVADA:</strong> Mantente en el recuadro
+          </div>
+        </div>
+
+        <div *ngIf="!camaraActiva" class="d-flex flex-column align-items-center justify-content-center text-white" style="height: 450px;">
+          <div class="mb-2" style="font-size: 2.5rem; opacity: 0.3;">📷</div>
+          
+          <small class="mb-3" [class.text-success]="storage.tiempoActual() > 0" [class.text-muted]="storage.tiempoActual() <= 0" style="font-size: 0.8rem;">
+            {{ storage.tiempoActual() > 0 ? 'Rutina: ' + storage.nombreActual() : 'Selecciona una rutina del catálogo' }}
+          </small>
+          
+          <button (click)="iniciarPausa()" 
+                  [disabled]="storage.nombreActual() === 'Seleccione una rutina'"
+                  class="btn btn-success btn-lg px-5 rounded-pill shadow-sm fw-bold">
+            {{ storage.nombreActual() !== 'Seleccione una rutina'
+               ? 'INICIAR AHORA'
+               : 'BLOQUEADO' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

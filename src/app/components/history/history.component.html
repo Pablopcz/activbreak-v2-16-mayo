@@ -1,0 +1,21 @@
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-2">
+  @for (item of storage.historial().slice(0, 3); track $index) {
+    <div class="col">
+      <div class="p-2 border rounded-3 bg-white h-100 shadow-sm border-start border-4 border-success">
+        <div class="d-flex align-items-center mb-1 text-truncate">
+          <span class="me-2">✅</span>
+          <span class="fw-bold small">{{ item.nombre }}</span>
+        </div>
+        
+        <div class="text-muted" style="font-size: 0.65rem;">
+          <div><i class="bi bi-calendar"></i> {{ item.fecha | date:'dd/MM/yyyy' }}</div>
+          <div><i class="bi bi-clock"></i> {{ item.fecha | date:'hh:mm a' }}</div>
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <div class="col-12 text-center py-2">
+      <p class="text-muted small mb-0">Sin registros recientes.</p>
+    </div>
+  }
+</div>

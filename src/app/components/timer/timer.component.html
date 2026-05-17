@@ -1,0 +1,17 @@
+<div class="timer-container">
+  <div class="circle-timer">
+    <div class="time-display">{{ formatearTiempo(tiempoVisual()) }}</div>
+    
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" class="bg"></circle>
+      
+      <circle cx="50" cy="50" r="45" class="progress"
+              [style.strokeDashoffset]="strokeDashoffset()"></circle>
+    </svg>
+  </div>
+
+  <button class="btn-execution" (click)="iniciarCronometro()">
+    {{ corriendo ? 'En Ejecución...' : 'Iniciar Pausa' }}
+  </button>
+  <button class="btn-finish" (click)="detenerCronometro()">Detener</button>
+</div>
